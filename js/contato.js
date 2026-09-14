@@ -2,7 +2,7 @@
    CONTATO.JS — comportamentos específicos da página de contato
    ============================================================ */
 
-// ─── FILE DROP ────────────────────────────────────────────────
+// ─── FILE DROP (MÚLTIPLOS ARQUIVOS) ───────────────────────────
 (function initFileDrop() {
   const drop  = document.getElementById('fileDrop');
   const input = document.getElementById('arquivo');
@@ -13,8 +13,7 @@
   });
 
   input.addEventListener('change', () => {
-    const file = input.files[0];
-    if (file) showFile(file.name);
+    if (input.files.length > 0) showFiles(input.files);
   });
 
   drop.addEventListener('dragover', (e) => {
@@ -33,15 +32,17 @@
     drop.style.borderColor = '';
     drop.style.background  = '';
     
-    const file = e.dataTransfer.files[0];
-    if (file) {
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
       try {
         const dt = new DataTransfer();
-        dt.items.add(file);
+        // Adiciona todos os arquivos soltos no objeto de transferência
+        for (let i = 0; i < files.length; i++) {
+          dt.items.add(files[i]);
+        }
         input.files = dt.files;
-        showFile(file.name);
+        showFiles(files);
       } catch (error) {
-        // Fallback para browsers legados ou Safari iOS antigo
         const p = drop.querySelector('p');
         if (p) {
           p.innerHTML = `<span style="color:var(--red)">Função de arrastar não suportada. <label for="arquivo" class="file-drop-label">Clique para selecionar</label>.</span>`;
@@ -50,10 +51,15 @@
     }
   });
 
-  function showFile(name) {
+  // Função atualizada para lidar com contagem no plural/singular
+  function showFiles(files) {
     const p = drop.querySelector('p');
     if (p) {
-      p.innerHTML = `<strong style="color:var(--gold)">${name}</strong> selecionado`;
+      if (files.length === 1) {
+        p.innerHTML = `<strong style="color:var(--gold)">${files[0].name}</strong> selecionado`;
+      } else {
+        p.innerHTML = `<strong style="color:var(--gold)">${files.length} arquivos</strong> selecionados`;
+      }
     }
     drop.style.borderColor = 'var(--gold-line)';
   }
@@ -130,60 +136,35 @@ if (telefone) {
   });
 }
 
-// ─── ENVIO DO FORMULÁRIO (VIA IFRAME OCULTO) ──────────────────
-const form   = document.getElementById('contatoForm');
-const iframe = document.getElementById('hidden_iframe');
-const btn    = document.getElementById('submitBtn');
+// ─── EFEITO VISUAL DURANTE O ENVIO NATIVO ─────────────────────
+const form = document.getElementById('contatoForm');
+const btn  = document.getElementById('submitBtn');
 
-if (form && iframe && btn) {
-  // Substituímos o booleano por um controle de timestamp
-  let submitTimestamp = null;
-
-  form.addEventListener('submit', function (e) {
-    if (!form.checkValidity()) {
-      e.preventDefault();
-      form.reportValidity();
-      return;
-    }
-
-    // Registra o momento exato do envio
-    submitTimestamp = Date.now();
-    btn.textContent = 'Enviando…';
-    btn.disabled = true;
-  });
-
-  iframe.addEventListener('load', function () {
-    // Se não houver timestamp de envio, ignora o load (previne disparos por cache/inicialização)
-    if (!submitTimestamp) return;
-
-    // Reseta o timestamp imediatamente para invalidar carregamentos subsequentes inesperados
-    submitTimestamp = null;
-
-    btn.textContent = '✓ Solicitação enviada!';
-    btn.style.background = '#2d7a3a';
-
-    showModal(
-      'Solicitação Enviada!',
-      'Recebemos seus dados e o arquivo do projeto. Entraremos em contato em breve para dar andamento ao orçamento.'
-    );
-
-    form.reset();
-
-    setTimeout(() => {
-      btn.textContent = 'Enviar Solicitação de Orçamento';
-      btn.disabled = false;
-      btn.style.background = '';
-    }, 4000);
-
-    const dropP = document.querySelector('#fileDrop p');
-    if (dropP) {
-      dropP.innerHTML = `Arraste o arquivo aqui ou <label for="arquivo" class="file-drop-label">clique para selecionar</label>`;
-    }
-
-    const fileDrop = document.getElementById('fileDrop');
-    if (fileDrop) {
-      fileDrop.style.borderColor = '';
-      fileDrop.style.background  = '';
-    }
+if (form && btn) {
+  form.addEventListener('submit', () => {
+    // Altera o botão apenas visualmente. Não usamos preventDefault() 
+    // para permitir que o navegador faça o envio raiz que não falha.
+    btn.textContent = 'Enviando Projeto...';
+    btn.style.pointerEvents = 'none';
+    btn.style.opacity = '0.8';
   });
 }
+
+// ─── INTERCEPTAÇÃO DO REDIRECIONAMENTO E MODAL ────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  // Verifica se a URL tem a "tag" de sucesso que configuramos no HTML
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  if (urlParams.get('sucesso') === 'true') {
+    // 1. Exibe o modal de sucesso animado
+    showModal(
+      'Solicitação Enviada!',
+      'Recebemos seus dados e os arquivos do projeto. Entraremos em contato em breve.'
+    );
+
+    // 2. Limpa a URL na barra do navegador (tira o ?sucesso=true) 
+    // sem dar refresh na página, mantendo a experiência premium.
+    const novaUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    window.history.replaceState({ path: novaUrl }, '', novaUrl);
+  }
+});

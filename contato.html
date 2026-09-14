@@ -6,14 +6,14 @@
   <title>Contato e Orçamento | Moriá Usinagem</title>
   <meta name="description" content="Solicite orçamento de usinagem CNC em São Caetano do Sul. Envie o desenho técnico e receba retorno técnico. Fale diretamente com quem decide." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://moriausinagem.com.br/contato.html" />
+  <link rel="canonical" href="https://moriausinagem.com.br/contato" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://moriausinagem.com.br/sitemap.xml" />
   <link rel="icon" type="image/png" href="img/favicon-16x16.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Usinagem CNC São Caetano do Sul | Moriá Usinagem" />
   <meta property="og:description" content="Especialistas em usinagem CNC e fresamento no ABC Paulista. Alta eficiência para produção em série e grandes lotes." />
-  <meta property="og:url" content="https://moriausinagem.com.br/contato.html" />
+  <meta property="og:url" content="https://moriausinagem.com.br/contato" />
   <meta property="og:image" content="https://moriausinagem.com.br/img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -36,22 +36,22 @@
 
 <header class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
+    <a href="/" class="nav-logo">
       <img src="img/logo.png" alt="Moriá Usinagem" class="logo-img" />
     </a>
     <nav class="nav-links">
-      <a href="index.html">Início</a>
-      <a href="servicos.html">Serviços</a>
+      <a href="/">Início</a>
+      <a href="servicos">Serviços</a>
     </nav>
-    <a href="contato.html" class="btn-nav">Solicitar Orçamento</a>
+    <a href="contato" class="btn-nav">Solicitar Orçamento</a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="nav-mobile" id="navMobile">
-    <a href="index.html">Início</a>
-    <a href="servicos.html">Serviços</a>
-    <a href="contato.html" class="btn-nav-mobile" style="background: var(--gold); color: var(--black);">Solicitar Orçamento</a>
+    <a href="/">Início</a>
+    <a href="servicos">Serviços</a>
+    <a href="contato" class="btn-nav-mobile" style="background: var(--gold); color: var(--black);">Solicitar Orçamento</a>
   </div>
 </header>
 
@@ -69,9 +69,6 @@
       <em>PROJETO.</em><br>
       A GENTE RESOLVE.
     </h1>
-    <p class="page-hero-sub reveal">
-     Fale diretamente com quem avalia a viabilidade e toma a decisão, sem passar por call center ou fila de triagem.
-    </p>
   </div>
   <div class="page-hero-line"></div>
 </section>
@@ -84,13 +81,16 @@
       <!-- FORMULÁRIO -->
       <div class="contato-form-col reveal">
         <div class="section-eyebrow">SOLICITAÇÃO DE ORÇAMENTO</div>
-        <h2 class="contato-form-title">Envie os dados do projeto</h2>
         <p class="contato-form-desc">Quanto mais informação você enviar, mais preciso será o orçamento. Desenho técnico, material desejado, tolerâncias e volume são os dados mais importantes.</p>
 
-            <form id="contatoForm" class="contato-form" method="POST" action="https://formsubmit.co/moria@moriausinagem.com.br" target="hidden_iframe" enctype="multipart/form-data">
+            <form id="contatoForm" class="contato-form" method="POST" action="https://formsubmit.co/moria@moriausinagem.com.br" enctype="multipart/form-data">
+  
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_subject" value="Novo Orçamento Recebido pelo Site!" />
             <input type="hidden" name="_template" value="table" />
+            
+            <!-- Força o redirecionamento invisível de volta para o seu site com uma "tag" de sucesso -->
+            <input type="hidden" name="_next" value="https://moriausinagem.com.br/contato?sucesso=true" />
             
             <div class="form-row">
             <div class="form-group">
@@ -135,14 +135,14 @@
               </svg>
               <p>Arraste o arquivo aqui ou <label for="arquivo" class="file-drop-label">clique para selecionar</label></p>
               <span>DWG · PDF · DXF · STEP · STP · até 20 MB</span>
-              <input type="file" id="arquivo" name="arquivo" accept=".dwg,.pdf,.dxf,.step,.stp,.iges,.igs" style="display:none" />
+              <input type="file" id="arquivo" name="arquivo" accept=".dwg,.pdf,.dxf,.step,.stp,.iges,.igs" multiple style="display:none" />
             </div>
           </div>
           <!-- Consentimento LGPD -->
           <div class="form-group privacy-disclaimer">
-            <p>Ao clicar em "Enviar Solicitação de Orçamento", você concorda com a coleta e tratamento dos seus dados em conformidade com a nossa <a href="politica-privacidade.html" target="_blank">Política de Privacidade</a>.</p>
+            <p>Ao clicar em "Enviar Solicitação de Orçamento", você concorda com a coleta e tratamento dos seus dados em conformidade com a nossa <a href="politica-privacidade" target="_blank">Política de Privacidade</a>.</p>
           </div>
-          <button type="submit" class="btn-primary btn-full" id="submitBtn">Enviar Solicitação de Orçamento</button>
+          <button type="submit" class="btn-nav btn-full" id="submitBtn">Enviar Solicitação de Orçamento</button>
           <p class="form-note">Sem compromisso · Seus dados não são compartilhados</p>
         </form>
       </div>
@@ -151,7 +151,7 @@
       <div class="contato-info-col">
 
         <div class="info-block reveal">
-          <div class="section-eyebrow" style="color: #ffffff;">CONTATO DIRETO</div>
+          <div class="section-eyebrow">CONTATO DIRETO</div>
           <div class="info-items">
             <a href="mailto:moria@moriausinagem.com.br" class="info-item">
               <div class="info-item-icon">
@@ -191,49 +191,12 @@
                   <div class="info-item-value">(11) 94256-9104</div>
                 </div>
               </a>
-          </div>
-        </div>
-
-        <div class="info-block reveal">
-          <div class="section-eyebrow" style="color: #ffffff;">COMO FUNCIONA</div>
-          <div class="processo-orcamento">
-            <div class="pq-step">
-              <div class="pq-num" style="color: var(--blue);">01</div>
-              <div>
-                <strong>Você envia o projeto</strong>
-                <p>Formulário ao lado, e-mail direto ou WhatsApp. Desenho técnico + volume + prazo desejado.</p>
-              </div>
-            </div>
-            <div class="pq-step">
-              <div class="pq-num" style="color: var(--blue);">02</div>
-              <div>
-                <strong>Análise técnica</strong>
-                <p>Avaliamos viabilidade, sequência de operações, material e tolerâncias. Se houver dúvida, entramos em contato antes de cotar.</p>
-              </div>
-            </div>
-            <div class="pq-step">
-              <div class="pq-num" style="color: var(--blue);">03</div>
-              <div>
-                <strong>Orçamento técnico detalhado</strong>
-                <p>Proposta com valor unitário, prazo de entrega e esclarecimentos sobre o processo.</p>
-              </div>
-            </div>
-            <div class="pq-step">
-              <div class="pq-num" style="color: var(--blue);">04</div>
-              <div>
-                <strong>Aprovação e início da produção</strong>
-                <p>Com a aprovação, emitimos o pedido e iniciamos o planejamento do lote.</p>
-              </div>
-            </div>
-          </div>
               <div style="text-align: center; margin-top: 64px;">
-                <p style="font-size: 15px; color: var(--body-text); margin-bottom: 24px;">Ainda tem dúvida? É mais rápido perguntar direto para a gente.</p>
-                <a href="mailto:moria@moriausinagem.com.br" class="btn-primary">Enviar pergunta por e-mail</a>
-              </div>
+                  <p style="font-size: 15px; color: var(--body-text); margin-bottom: 24px;">Alguma dúvida? Estamos a disposição, enviar pergunta por email.</p>
+                  <a href="mailto:moria@moriausinagem.com.br" class="btn-nav">Enviar pergunta por e-mail</a>
+                </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ══ MODAL DE ALERTA CUSTOMIZADO ════════════════════════ -->
@@ -256,8 +219,6 @@
   </div>
 </div>
 
-<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-
 </main>
 
 <!-- ══ FOOTER ═══════════════════════════════════════════════ -->
@@ -275,9 +236,9 @@
       <div class="footer-col">
         <div class="footer-col-title">Páginas</div>
         <div class="footer-links">
-          <a href="index.html">Início</a>
-          <a href="servicos.html">Serviços</a>
-          <a href="contato.html">Contato</a>
+          <a href="/">Início</a>
+          <a href="servicos">Serviços</a>
+          <a href="contato">Contato</a>
         </div>
       </div>
 
@@ -285,8 +246,8 @@
       <div class="footer-col">
         <div class="footer-col-title">Serviços</div>
         <div class="footer-links">
-          <a href="servicos.html#fresamento">Fresamento CNC</a>
-          <a href="servicos.html#furacao">Furação</a>
+          <a href="servicos#fresamento">Fresamento CNC</a>
+          <a href="servicos#furacao">Furação</a>
         </div>
       </div>
 
@@ -310,6 +271,12 @@
     
     <div class="footer-bottom">
       <p class="footer-copy">© 2026 Moriá Usinagem Ltda · CNPJ 66.906.971/0001-03</p>
+      
+      <!-- Assinatura -->
+      <a href="https://www.linkedin.com/in/rafaelconde-s/overlay/contact-info/" target="_blank" rel="noopener noreferrer" class="developer-credit">
+        Desenvolvido por Rafael Conde
+      </a>
+      
       <p class="footer-legal">São Caetano do Sul · SP</p>
     </div>
   </div>

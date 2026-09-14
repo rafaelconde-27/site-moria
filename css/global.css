@@ -96,7 +96,7 @@ textarea, input, select { font-family: inherit; }
 
 /* ── SECTION BASE ────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
-.section-dark   { background: var(--surface); }
+.section-dark   { background: var(--surface);}
 .section-deeper { background: var(--deep); }
 
 .section-ruled {
@@ -125,10 +125,10 @@ textarea, input, select { font-family: inherit; }
 
 .section-eyebrow {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.22em;
-  color: var(--text-sub);
+  color: var(--black);
   text-transform: uppercase;
   margin-bottom: 18px;
   display: flex;
@@ -140,13 +140,13 @@ textarea, input, select { font-family: inherit; }
   display: block;
   width: 24px;
   height: 1px;
-  background: var(--border-mid);
+  background: var(--black);
   flex-shrink: 0;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 64px);
+  font-size: 64px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -1px;
@@ -160,53 +160,6 @@ textarea, input, select { font-family: inherit; }
 }
 
 .section-header { margin-bottom: 72px; }
-
-/* ── BUTTONS ─────────────────────────────────────────────── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--blue);
-  color: #ffffff;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 14px 30px;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-}
-.btn-primary:hover {
-  background: var(--blue-light);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(26, 111, 191, 0.28);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 14px 30px;
-  border: 1px solid var(--border-mid);
-  border-radius: var(--radius);
-  transition: border-color 0.2s, color 0.2s, transform 0.15s;
-}
-.btn-ghost:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-  transform: translateY(-1px);
-}
-
-.btn-full { width: 100%; justify-content: center; }
 
 /* ── NAVBAR ──────────────────────────────────────────────── */
 .navbar {
@@ -242,7 +195,7 @@ textarea, input, select { font-family: inherit; }
 }
 .nav-logo:hover { opacity: 0.82; }
 .logo-img {
-  height: 52px;
+  height: 75px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -394,11 +347,11 @@ textarea, input, select { font-family: inherit; }
 
 .page-hero-inner { position: relative; z-index: 1; }
 .page-hero-eyebrow {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-sub);
+  color: var(--black);
   margin-bottom: 22px;
   display: flex;
   align-items: center;
@@ -416,7 +369,7 @@ textarea, input, select { font-family: inherit; }
   font-family: var(--font-display);
   font-size: clamp(52px, 8.5vw, 116px);
   font-weight: 800;
-  line-height: 0.90;
+  line-height: 0.96;
   letter-spacing: -2px;
   text-transform: uppercase;
   color: var(--white);
@@ -427,7 +380,7 @@ textarea, input, select { font-family: inherit; }
   color: var(--blue);
 }
 .page-hero-sub {
-  font-size: 16px;
+  font-size: 20px;
   color: var(--text);
   max-width: 540px;
   line-height: 1.75;
@@ -527,24 +480,24 @@ textarea, input, select { font-family: inherit; }
   margin-bottom: 56px;
 }
 .footer-brand-logo {
-  height: 40px;
+  height: 55px;
   width: auto;
   margin-bottom: 18px;
   filter: drop-shadow(0 2px 8px rgba(26, 111, 191, 0.10));
 }
 .footer-tagline {
-  font-size: 13px;
-  color: var(--text-sub);
+  font-size: 15px;
+  color: var(--border);
   line-height: 1.75;
   max-width: 280px;
 }
 .footer-col-title {
   font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--deep);
   margin-bottom: 20px;
 }
 .footer-links {
@@ -553,8 +506,8 @@ textarea, input, select { font-family: inherit; }
   gap: 10px;
 }
 .footer-links a {
-  font-size: 13px;
-  color: var(--text);
+  font-size: 15px;
+  color: var(--border);
   transition: color 0.2s;
 }
 .footer-links a:hover { color: var(--blue); }
@@ -562,8 +515,8 @@ textarea, input, select { font-family: inherit; }
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 13px;
-  color: var(--text);
+  font-size: 15px;
+  color: var(--border);
   margin-bottom: 12px;
 }
 .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; }
@@ -664,9 +617,10 @@ textarea, input, select { font-family: inherit; }
 .cta-block {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center; 
   gap: 48px;
-  padding: 72px 80px;
+  padding: 48px 60px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -681,7 +635,18 @@ textarea, input, select { font-family: inherit; }
   background: radial-gradient(ellipse at 80% 50%, rgba(26, 111, 191, 0.04), transparent 70%);
   pointer-events: none;
 }
-.cta-actions { display: flex; gap: 16px; flex-wrap: wrap; flex-shrink: 0; }
+
+.developer-credit {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+}
+
+.developer-credit:hover {
+  color: var(--gold);
+}
 
 /* ════════════════════════════════════════════════════════
    RESPONSIVIDADE GLOBAL
@@ -698,7 +663,7 @@ textarea, input, select { font-family: inherit; }
 @media (max-width: 768px) {
   :root { --section-pad: 72px; --nav-h: 64px; }
   .container { padding: 0 20px; }
-  .nav-links, .btn-nav { display: none; }
+  .nav-links, .navbar .btn-nav { display: none; }
   .nav-toggle { display: flex; }
   .nav-inner { padding: 0 20px; }
   .logo-img { height: 40px; }
@@ -712,8 +677,6 @@ textarea, input, select { font-family: inherit; }
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
   .btn-primary, .btn-ghost { font-size: 12px; padding: 13px 22px; }
   .cta-block { flex-direction: column; padding: 44px 24px; text-align: center; gap: 32px; }
-  .cta-actions { justify-content: center; width: 100%; }
-  .cta-actions .btn-primary { flex: 1; justify-content: center; }
 }
 @media (max-width: 480px) {
   :root { --section-pad: 56px; }
@@ -723,4 +686,12 @@ textarea, input, select { font-family: inherit; }
   .page-hero-sub { font-size: 14px; }
   .ticker-item { font-size: 10px; padding: 0 18px; }
   .cta-block { padding: 36px 16px; }
+}
+
+@media (max-width: 768px) {
+  .footer-bottom { 
+    flex-direction: column; 
+    gap: 12px; /* Espaçamento confortável entre os 3 itens */
+    text-align: center; 
+  }
 }

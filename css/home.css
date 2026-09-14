@@ -6,7 +6,7 @@
 /* ── HERO ────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: 60svh;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -77,7 +77,7 @@
   font-family: var(--font-display);
   font-size: clamp(60px, 9vw, 120px);
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.96;
   letter-spacing: -2px;
   text-transform: uppercase;
   color: var(--white);
@@ -90,17 +90,11 @@
 }
 
 .hero-sub {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--text);
   line-height: 1.75;
   max-width: 500px;
   margin-bottom: 48px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
 }
 
 /* ── TICKER (posicionado após o hero-content) ────────────── */
@@ -166,7 +160,7 @@
   align-items: start;
 }
 .sobre-intro-right p {
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text);
   line-height: 1.85;
   margin-bottom: 22px;
@@ -242,7 +236,7 @@
 }
 .localizacao-lead {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--white);
@@ -261,7 +255,7 @@
 .localizacao-item svg { flex-shrink: 0; margin-top: 3px;}
 .localizacao-item strong {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -269,7 +263,7 @@
   margin-bottom: 5px;
 }
 .localizacao-item span {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text);
   line-height: 1.65;
 }
@@ -313,9 +307,6 @@
   .hero-content { padding: 0 20px; padding-top: calc(var(--nav-h) + 64px); padding-bottom: 60px; }
   .hero-title { font-size: clamp(48px, 14vw, 88px); letter-spacing: -1px; margin-bottom: 20px; }
   .hero-sub { font-size: 15px; margin-bottom: 32px; max-width: 100%; }
-  .hero-actions { gap: 10px; }
-  .hero-actions .btn-primary,
-  .hero-actions .btn-ghost { flex: 1; justify-content: center; }
 
   .metrics-inner { grid-template-columns: 1fr; }
   .metric-item { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }

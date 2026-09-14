@@ -14,7 +14,7 @@
   letter-spacing: 0.01em;
 }
 .intro-body {
-  font-size: 15px;
+  font-size: 20px;
   color: var(--body-text);
   line-height: 1.75;
 }
@@ -277,131 +277,124 @@
 /* ── SERVIÇOS LISTA ──────────────────────────────────────── */
 .servicos-lista { padding-bottom: 0; }
 
-.servicos-header { margin-bottom: 72px; }
+.servicos-header { margin-bottom: 80px; }
 
+/* ── SV-ITEM: contêiner de cada serviço ── */
 .sv-item {
-  padding: 72px 0;
+  padding: 0;
   border-top: 1px solid var(--border);
   position: relative;
-}
-.sv-item--alt { background: var(--surface); }
-.sv-item--alt .sv-content { flex-direction: row-reverse; }
-
-.sv-index {
-  font-family: var(--font-display);
-  font-size: 120px;
-  font-weight: 800;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border);
-  letter-spacing: -6px;
-  position: absolute;
-  top: 48px;
-  right: 0;
-  pointer-events: none;
-  user-select: none;
+  overflow: hidden;
 }
 
-.sv-content {
+/* Faixa superior com o título do serviço */
+.sv-header-band {
   display: flex;
-  gap: 64px;
-  align-items: flex-start;
-}
-.sv-content--reverse {
-  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 32px;
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
 }
 
-/* Coluna de texto */
-.sv-text { flex: 1; min-width: 0; }
+/* Linha azul de detalhe à esquerda do título */
+.sv-header-band::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 48px;
+  bottom: 36px;
+  width: 2px;
+  background: var(--blue);
+}
 
 .sv-name {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 700;
+  font-size: clamp(52px, 6.5vw, 64px);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.5px;
-  line-height: 1.05;
+  letter-spacing: -2px;
+  line-height: 0.9;
   color: var(--white);
-  margin-bottom: 20px;
+  padding-left: 20px;
 }
 
-.sv-desc {
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.8;
-  margin-bottom: 32px;
-  max-width: 520px;
-}
-
-.sv-specs-row {
-  display: flex;
-  gap: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 36px;
-}
-.sv-spec {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 14px 20px;
-  border-right: 1px solid var(--border);
-}
-.sv-spec:last-child { border-right: none; }
-.sv-spec-label {
-  font-size: 16px;
+/* Número ordinal discreto à direita */
+.sv-ordinal {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.sv-spec-val {
-  font-size: 16px;
-  color: var(--text);
-  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  padding-right: 4px;
+  align-self: center;
 }
 
-.sv-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border-bottom: 1px solid var(--gold-line);
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.sv-cta:hover { color: var(--white); border-color: var(--white); }
-
-/* Coluna de fotos */
-.sv-gallery {
-  flex: 0 0 420px;
+/* ── Grid editorial de fotos ── */
+.sv-photo-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  padding: 28px 0 64px;
+}
+
+/* Fresagem: foto grande à esquerda + duas empilhadas à direita */
+.sv-photo-grid--left {
+  grid-template-columns: 1.55fr 1fr;
   grid-template-rows: auto auto;
   gap: 10px;
 }
-.sv-photo { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
-.sv-photo--main {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+.sv-photo-grid--left .sv-photo:first-child {
+  grid-row: 1 / 3;
 }
-.sv-photo--secondary { aspect-ratio: 4 / 3; }
 
-/* Placeholder — remover quando as fotos forem inseridas */
+/* Furação: duas empilhadas à esquerda + foto grande à direita */
+.sv-photo-grid--right {
+  grid-template-columns: 1fr 1.55fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+}
+.sv-photo-grid--right .sv-photo:last-child {
+  grid-row: 1 / 3;
+  grid-column: 2; /* Esta linha força a imagem grande para o lado correto */
+}
+.sv-photo {
+  overflow: hidden;
+  /* Sem border-radius — borda reta é mais industrial/editorial */
+}
+
+/* Foto principal: altura fixa, cobrindo bem */
+.sv-photo-grid--left .sv-photo:first-child,
+.sv-photo-grid--right .sv-photo:last-child {
+  min-height: 480px;
+}
+
+/* Fotos secundárias: altura menor, lado a lado */
+.sv-photo-grid--left .sv-photo:not(:first-child),
+.sv-photo-grid--right .sv-photo:not(:last-child) {
+  min-height: 232px;
+}
+
+.sv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.sv-photo:hover img {
+  transform: scale(1.03);
+}
+
+/* Placeholder */
 .sv-photo-placeholder {
   width: 100%;
   height: 100%;
+  min-height: inherit;
   background: var(--steel);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80px;
 }
 .sv-photo-placeholder span {
   font-size: 11px;
@@ -411,22 +404,137 @@
   color: var(--muted);
 }
 
-/* ── RESPONSIVIDADE COMPLETA ─────────────────────────────── */
+/* Legenda discreta abaixo do grid */
+.sv-caption {
+  padding: 10px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+
+/* ── ANIMAÇÃO DOS PONTOS FRESADOS SOBRE A IMAGEM ── */
+.highlight-container {
+  position: relative;
+  display: block;
+}
+
+.milled-highlight {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(26, 111, 191, 0.6), inset 0 0 8px rgba(26, 111, 191, 0.4);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+  pointer-events: none; /* Evita que o círculo interfira no mouse */
+  z-index: 10;
+
+  position: absolute;
+  width: 14%;            /* O círculo será sempre 14% da largura da foto */
+  aspect-ratio: 1 / 1;   /* Mantém ele sempre perfeitamente redondo */
+  height: auto;
+}
+
+/* Posições relativas baseadas nos seus círculos em azul */
+.milled-highlight.p1 { top: 8%; left: 12%; } /* Encaixe superior esquerdo */
+.milled-highlight.p2 { top: 12%; left: 69%; } /* Furo superior direito */
+.milled-highlight.p3 { top: 80%; left: 10%; } /* Encaixe inferior esquerdo */
+.milled-highlight.p4 { top: 92%; left: 71.7%; } /* Furo inferior direito */
+
+/* Efeito ao passar o mouse na imagem pai */
+.highlight-container:hover .milled-highlight {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: pulse-ring 1.5s infinite alternate;
+}
+
+/* Efeito cascata para aparecerem um por um */
+.highlight-container:hover .p1 { transition-delay: 0.0s; animation-delay: 0.0s; }
+.highlight-container:hover .p2 { transition-delay: 0.1s; animation-delay: 0.1s; }
+.highlight-container:hover .p3 { transition-delay: 0.2s; animation-delay: 0.2s; }
+.highlight-container:hover .p4 { transition-delay: 0.3s; animation-delay: 0.3s; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 8px rgba(26, 111, 191, 0.6), inset 0 0 8px rgba(26, 111, 191, 0.4); }
+  100% { box-shadow: 0 0 18px rgba(26, 111, 191, 1), inset 0 0 14px rgba(26, 111, 191, 0.8); }
+}
+
+/* ── CENTRALIZAÇÃO DA SEÇÃO SERVIÇOS ── */
+
+/* 1. Cabeçalho Principal (Eyebrow e Título Maior) */
+.servicos-lista .servicos-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.servicos-lista .section-eyebrow {
+  justify-content: center; /* Centraliza o texto "ESPECIALIDADES" e sua linha */
+}
+
+/* 2. Cabeçalho de cada Serviço (Títulos Fresagem e Furação) */
+.servicos-lista .sv-header-band {
+  justify-content: center;
+  text-align: center;
+}
+.servicos-lista .sv-name {
+  padding-left: 0; /* Remove o espaço que existia na esquerda */
+}
+
+/* Oculta a linha vertical azul decorativa da esquerda para não desequilibrar o centro */
+.servicos-lista .sv-header-band::before {
+  display: none; 
+}
+
+/* Posiciona o número (01/02) absolutamente à direita para que o título fique no centro exato */
+.servicos-lista .sv-ordinal {
+  position: absolute;
+  right: 0; 
+  margin-left: 0;
+}
+
+/* 3. Grade de Fotos (Imagens) */
+.servicos-lista .sv-photo-grid {
+  margin: 0 auto; /* Empurra o bloco inteiro de fotos para o centro da tela */
+}
+
+/* 4. Caixa informativa inferior (Seu projeto necessita de outro serviço...) */
+.servicos-lista .inline-cta {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ── RESPONSIVIDADE ─────────────────────────────────────────── */
 
 /* Tablet largo (≤1100px) */
 @media (max-width: 1100px) {
-  .sv-gallery { flex: 0 0 360px; }
-  .sv-content { gap: 48px; }
+  .sv-photo-grid--left  { grid-template-columns: 1.4fr 1fr; }
+  .sv-photo-grid--right { grid-template-columns: 1fr 1.4fr; }
+  .sv-photo-grid--left .sv-photo:first-child,
+  .sv-photo-grid--right .sv-photo:last-child { min-height: 420px; }
+  .sv-photo-grid--left .sv-photo:not(:first-child),
+  .sv-photo-grid--right .sv-photo:not(:last-child) { min-height: 202px; }
 }
 
 /* Tablet (≤960px) */
 @media (max-width: 960px) {
-  .sv-content,
-  .sv-content--reverse { flex-direction: column; gap: 40px; }
-  .sv-gallery { flex: unset; width: 100%; }
-  .sv-index { font-size: 80px; top: 24px; }
-  .sv-name { font-size: clamp(28px, 5vw, 40px); }
-  .sv-desc { font-size: 18px !important; }
+  .sv-name { font-size: clamp(40px, 7vw, 64px); letter-spacing: -1px; }
+  .sv-photo-grid--left,
+  .sv-photo-grid--right {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 8px;
+  }
+  .sv-photo-grid--right .sv-photo:last-child { grid-row: unset; grid-column: 1 / -1; min-height: 300px; }
+  .sv-photo-grid--right { grid-template-columns: 1fr 1fr; }
+  .sv-photo-grid--left .sv-photo:first-child { min-height: 360px; }
+  .sv-photo-grid--left .sv-photo:not(:first-child) { min-height: 175px; }
 
   .intro-split { grid-template-columns: 1fr; gap: 40px; }
   .servico-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -447,19 +555,43 @@
   .hero-video-col { justify-content: center; }
   .hero-video-wrapper { max-width: 260px; }
 
-  /* Galeria */
+  /* Galeria intro */
   .gallery-img { height: 260px; }
   .prev-btn { left: 8px; }
   .next-btn { right: 8px; }
   .gallery-btn { width: 40px; height: 40px; }
 
   /* Serviços lista */
-  .sv-item { padding: 56px 0; }
-  .sv-specs-row { flex-direction: column; }
-  .sv-spec { border-right: none; border-bottom: 1px solid var(--border); }
-  .sv-spec:last-child { border-bottom: none; }
-  .sv-photo--main { aspect-ratio: 16 / 7; }
-  .sv-desc { font-size: 18px !important; max-width: 100%; }
+  .sv-header-band { padding: 40px 0 28px; }
+  .sv-header-band::before { top: 40px; bottom: 28px; }
+  .sv-ordinal { display: none; }
+
+  .sv-photo-grid--left,
+  .sv-photo-grid--right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  /* Zera todos os grid-row, grid-column e min-height herdados do desktop */
+  .sv-photo-grid--left .sv-photo,
+  .sv-photo-grid--right .sv-photo {
+    grid-row: unset !important;
+    grid-column: unset !important;
+    min-height: unset !important;
+    aspect-ratio: unset !important;
+    order: unset;
+    width: 100%;
+  }
+  /* Todas as imagens com mesma proporção — sem deformação */
+  .sv-photo-grid--left .sv-photo img,
+  .sv-photo-grid--right .sv-photo img {
+    width: 100%;
+    height: 240px;
+    aspect-ratio: unset;
+    object-fit: cover;
+  }
+
+  .sv-photo-grid { padding: 20px 0 48px; }
 
   /* Inline CTA */
   .inline-cta { flex-direction: column; gap: 20px; padding: 24px 20px; }
@@ -471,16 +603,10 @@
 /* Mobile pequeno (≤480px) */
 @media (max-width: 480px) {
   .hero-video-wrapper { max-width: 220px; }
-  .sv-index { font-size: 60px; top: 16px; }
   .gallery-img { height: 220px; }
-  .sv-gallery {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .sv-photo--main { aspect-ratio: 16 / 9; }
-  .sv-photo--secondary { aspect-ratio: 16 / 9; }
+  .sv-name { font-size: clamp(36px, 10vw, 52px); }
   .inline-cta p { font-size: 14px; }
-  .sv-specs-row { margin-bottom: 24px; }
+  /* aspect-ratio na img já controla o tamanho — sem min-height */
 }
 
 /* ── CTA SECTION ─────────────────────────────────────────── */
@@ -490,7 +616,6 @@
   .intro-split { grid-template-columns: 1fr; gap: 40px; }
   .servico-grid { grid-template-columns: 1fr; gap: 48px; }
   .cta-block { flex-direction: column; padding: 48px 32px; text-align: center; }
-  .cta-actions { justify-content: center; }
 }
 
 /* ── INLINE CTA CARD ── */
@@ -506,8 +631,105 @@
   margin: 64px 0 0;
 }
 .inline-cta p {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--light);
   line-height: 1.6;
 }
 .inline-cta p strong { color: var(--white); }
+
+/* Notebooks e Desktops menores (≤1440px) */
+@media (max-width: 1440px) {
+  /* Ajuste proporcional dos títulos */
+  .sv-header-band { padding: 32px 0 24px; }
+  .sv-header-band::before { top: 32px; bottom: 24px; }
+  .sv-name { font-size: clamp(42px, 6vw, 72px); }
+
+  /* Mantém a proporção exata da foto grande original (800x960), sem cortes */
+  .sv-photo-grid--left .sv-photo:first-child,
+  .sv-photo-grid--right .sv-photo:last-child {
+    min-height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 5 / 6; 
+  }
+  
+  /* Mantém a proporção exata das fotos menores (600x450), sem cortes */
+  .sv-photo-grid--left .sv-photo:not(:first-child),
+  .sv-photo-grid--right .sv-photo:not(:last-child) {
+    min-height: auto !important;
+    aspect-ratio: 4 / 3; 
+  }
+
+  /* Garante que os círculos também diminuam de tamanho junto com a imagem */
+  .milled-highlight {
+    width: clamp(45px, 6vw, 100px);
+    height: clamp(45px, 6vw, 100px);
+  }
+}
+
+/* ── REDUÇÃO PROPORCIONAL GLOBAL NO DESKTOP ── */
+@media (min-width: 769px) {
+  /* Limita a largura máxima da grade para as fotos ficarem menores na tela */
+  .sv-photo-grid {
+    max-width: 900px; /* Você pode mudar para 850px ou 950px ao seu gosto */
+    /* margin: 0 auto;  (descomente essa linha se quiser que o bloco fique no centro da tela) */
+  }
+
+  /* Aplica a proporção matemática original das caixas grandes. 
+     Sem min-height, as fotos nunca mais serão cortadas indevidamente. */
+  .sv-photo-grid--left .sv-photo:first-child,
+  .sv-photo-grid--right .sv-photo:last-child {
+    min-height: auto;
+    aspect-ratio: 689 / 480; 
+  }
+
+  /* Aplica a proporção matemática original das caixas empilhadas */
+  .sv-photo-grid--left .sv-photo:not(:first-child),
+  .sv-photo-grid--right .sv-photo:not(:last-child) {
+    min-height: auto;
+    aspect-ratio: 444 / 232; 
+  }
+}
+
+/* ── CÍRCULOS SEMPRE VISÍVEIS NO MOBILE (Telas de toque) ── */
+@media (max-width: 768px) {
+  .highlight-container .milled-highlight {
+    /* Força os círculos a aparecerem com tamanho normal */
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    /* Ativa a animação de pulso contínua */
+    animation: pulse-ring 1.5s infinite alternate;
+  }
+
+  /* Mantém o efeito cascata (um brilhando depois do outro) */
+  .highlight-container .p1 { animation-delay: 0.0s; }
+  .highlight-container .p2 { animation-delay: 0.1s; }
+  .highlight-container .p3 { animation-delay: 0.2s; }
+  .highlight-container .p4 { animation-delay: 0.3s; }
+}
+
+/* ── AJUSTES DOS CÍRCULOS ESPECÍFICO PARA MOBILE (≤768px) ── */
+@media (max-width: 768px) {
+  
+  /* 1. Altera o tamanho dos círculos no mobile */
+  .highlight-container .milled-highlight {
+    width: 80px;  /* ← Altere este valor para aumentar ou diminuir o círculo */
+    height: 80px; /* ← Mantenha igual à largura para continuar perfeitamente redondo */
+  }
+
+  /* 2. Oculta os círculos da esquerda */
+  .highlight-container .p1,
+  .highlight-container .p3 {
+    display: none !important;
+  }
+
+  /* 2. Reposiciona os círculos da direita */
+  .highlight-container .p2 {
+    top: 14%;  /* ← Mexa aqui para subir ou descer o círculo de cima */
+    left: 70%; /* ← Mexa aqui para ir para os lados */
+  }
+  
+  .highlight-container .p4 {
+    top: 88%;  /* ← Mexa aqui para subir ou descer o círculo de baixo */
+    left: 71%; /* ← Mexa aqui para ir para os lados */
+  }
+}
