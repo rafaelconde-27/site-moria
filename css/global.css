@@ -695,3 +695,44 @@ textarea, input, select { font-family: inherit; }
     text-align: center; 
   }
 }
+
+/* ============================================================
+   BOTÃO FLUTUANTE GOOGLE REVIEW
+   ============================================================ */
+.google-review-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px; /* Posicionado à esquerda, oposto ao WhatsApp */
+  background-color: #ffffff;
+  color: var(--black); /* Puxando sua variável de cor */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 998; /* Um pouco abaixo do navbar */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border); /* Puxando sua variável de borda */
+}
+
+.google-review-float:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* No mobile, oculta o texto e deixa o botão redondo como o do WhatsApp */
+@media (max-width: 768px) {
+  .google-review-float .google-text {
+    display: none;
+  }
+  .google-review-float {
+    padding: 14px; /* Ajusta o padding para ficar um círculo perfeito */
+    bottom: 20px;
+    left: 20px;
+  }
+}
